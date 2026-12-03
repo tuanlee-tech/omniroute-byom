@@ -61,12 +61,12 @@ node <HELPER_PATH> enable-noauth --port <PORT> --providers <comma_separated_ids>
 4. Chạy `omniroute -q providers test-all --base-url http://127.0.0.1:<PORT>` để kích hoạt kết nối ngay. *(Nếu là `openrouter` và user muốn kéo thêm các model `:free` mới phát hành từ `/models`, nhắc user bấm **Đồng bộ** trong Dashboard `http://localhost:<PORT>`).*
 
 ### C. Kết nối `OAuth Providers`
-Cho chọn từ: `github`, `kiro`, `amazon-q`, `qoder`, `cursor`, `zed`.
-Chạy:
-```bash
-omniroute providers auth <id> --base-url http://127.0.0.1:<PORT>
-```
-Hướng dẫn user hoàn tất đăng nhập trên trình duyệt hoặc nhập device code, sau đó kiểm tra lại `omniroute oauth status`.
+Cho chọn từ: `copilot` (GitHub Copilot), `kiro` (Kiro AI), `cursor` (Cursor IDE), `zed` (Zed IDE).
+Chạy theo provider tương ứng:
+- `copilot`: `omniroute -q oauth start --provider copilot --no-browser`
+- `kiro`: `omniroute -q oauth start --provider kiro --social google --no-browser` (hoặc `--social github`)
+- `cursor` / `zed`: `omniroute -q oauth start --provider <cursor|zed> --import-from-system`
+Hướng dẫn user hoàn tất đăng nhập trên trình duyệt hoặc nhập device code, sau đó kiểm tra lại `omniroute -q oauth status`.
 
 ### D. Kết nối `Local Providers`
 Cho chọn từ: `ollama-local`, `lm-studio`, `vllm`, `llama-cpp` (hoặc chạy `agy-byom detect-local`).

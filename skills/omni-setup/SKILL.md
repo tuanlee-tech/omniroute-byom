@@ -106,16 +106,14 @@ node <HELPER_PATH> enable-noauth --port <PORT>
 
 ### 5C. Nếu chọn `OAuth Providers`
 1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn:
-   - `github — GitHub Copilot (device flow)`
-   - `kiro — Kiro AI (free tier)`
-   - `amazon-q — Amazon Q (free tier)`
-   - `qoder — Qoder (free tier)`
+   - `copilot — GitHub Copilot (device code flow)`
+   - `kiro — Kiro AI (free tier, chọn social google|github)`
    - `cursor — Cursor IDE (import session trên máy)`
    - `zed — Zed IDE (import session trên máy)`
 2. Chạy cho từng provider được chọn và hướng dẫn user xác nhận trên trình duyệt / mã thiết bị:
-   ```bash
-   omniroute providers auth <provider_id> --base-url http://127.0.0.1:<PORT>
-   ```
+   - `copilot`: `omniroute -q oauth start --provider copilot --no-browser`
+   - `kiro`: `omniroute -q oauth start --provider kiro --social google --no-browser` (hoặc `--social github`)
+   - `cursor` / `zed`: `omniroute -q oauth start --provider <cursor|zed> --import-from-system`
 
 ### 5D. Nếu chọn `Local Providers`
 1. Dùng `ask_question` chọn runtime local (`ollama-local`, `lm-studio`, `vllm`, `llama-cpp`) hoặc chạy `agy-byom detect-local`.
