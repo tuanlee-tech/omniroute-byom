@@ -58,6 +58,7 @@ node <HELPER_PATH> enable-noauth --port <PORT> --providers <comma_separated_ids>
 3. Nạp key an toàn qua stdin và **mặc định bật `importFreeModelsOnly: true`** (trừ khi user yêu cầu dùng cả model trả phí) để chỉ nhập các model miễn phí:
    - Linux / macOS: `printf '%s' "<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes`
    - Windows PowerShell: `"<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes`
+4. Chạy `omniroute -q providers test-all --base-url http://127.0.0.1:<PORT>` để kích hoạt kết nối ngay. *(Nếu là `openrouter` và user muốn kéo thêm các model `:free` mới phát hành từ `/models`, nhắc user bấm **Đồng bộ** trong Dashboard `http://localhost:<PORT>`).*
 
 ### C. Kết nối `OAuth Providers`
 Cho chọn từ: `github`, `kiro`, `amazon-q`, `qoder`, `cursor`, `zed`.

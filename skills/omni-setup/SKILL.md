@@ -98,6 +98,11 @@ node <HELPER_PATH> enable-noauth --port <PORT>
      ```powershell
      "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes
      ```
+3. Kích hoạt & kiểm tra ngay tất cả provider vừa thêm:
+   ```bash
+   omniroute -q providers test-all --base-url http://127.0.0.1:<PORT>
+   ```
+   *(Với các aggregator như `openrouter`, sau `test-all` là đã chạy được ngay; nếu muốn kéo thêm các model `:free` mới phát hành từ `/models` của upstream, nhắc user bấm thêm nút **Đồng bộ** 1 lần trong Dashboard `http://localhost:<PORT>`).*
 
 ### 5C. Nếu chọn `OAuth Providers`
 1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn:
