@@ -19,8 +19,6 @@ const DEFAULT_NOAUTH = [
 ];
 
 const DEFAULT_COMBOS = [
-  "auto/best-free",
-  "auto/coding:free",
   "auto/best-coding",
   "auto/best-reasoning",
   "auto/best-fast",

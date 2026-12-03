@@ -35,14 +35,15 @@ Sau đó mở **Antigravity** và gõ **`/omni-setup`** — Agent sẽ tự ki�
 
 | Nhóm Provider | Mô tả | Lựa chọn tiêu biểu |
 | :--- | :--- | :--- |
-| **No-Auth Providers** | 0đ, dùng ngay không cần đăng ký hay API key | `uncloseai`, `duckduckgo-web`, `cloudflare-playground`, `aihorde` |
-| **API Key Providers** | Đăng ký tài khoản free-tier để lấy model mạnh & ổn định | `gemini` (Google AI Studio), `openrouter` (`:free`), `nvidia` (NVIDIA NIM), `groq`, `cerebras`, `sambanova`, `mistral`, `cloudflare-ai` |
+| **API Key Providers** *(Khuyên dùng)* | Free-tier ổn định cho chat dài, coding & viết tài liệu (nên gắn 2–3 nguồn để tự fallback) | `gemini` (Google AI Studio — 1M context), `openrouter` (`:free`), `nvidia` (NVIDIA NIM), `groq`, `cerebras`, `sambanova`, `mistral` |
 | **OAuth Providers** | Đăng nhập bằng tài khoản/app sẵn có | `github` (GitHub Copilot), `kiro`, `amazon-q`, `qoder`, `cursor`, `zed` |
 | **Local Providers** | Chạy model trực tiếp trên máy (0đ, không giới hạn) | `ollama-local`, `lm-studio`, `vllm`, `llama-cpp` (`auto/offline`) |
+| **No-Auth Providers** *(Dùng thử)* | 0đ không cần đăng ký (giới hạn ~10 tin nhắn/chat, chỉ hợp test ngắn) | `uncloseai`, `duckduckgo-web`, `cloudflare-playground`, `aihorde` |
 
 ---
 
-## Lưu ý riêng cho Windows
-Mở Antigravity bằng icon mặc định trên Windows sẽ không tự nạp biến môi trường `CLOUD_CODE_URL=http://127.0.0.1:24180`. Khi chạy `/omni-setup`, bạn chỉ cần chọn 1 trong 2 phương án:
-1. **Máy cá nhân (Khuyên dùng):** Plugin tự lưu cố định biến môi trường cấp User — từ lần sau mở icon Antigravity bình thường là thấy `[OmniRoute]`.
-2. **Máy công ty (khóa quyền User Env):** Plugin tạo shortcut Desktop `Antigravity (BYOM)` trỏ tới `%APPDATA%\agy-byom\launch-antigravity.cmd`.
+## Lưu ý khi sử dụng
+- **Khởi động lại Antigravity** sau khi chạy `/omni-setup` hoặc `/omni-combos` để ứng dụng nạp danh sách model mới.
+- **Trên Windows:** Mở Antigravity bằng icon mặc định sẽ không tự nạp biến môi trường `CLOUD_CODE_URL=http://127.0.0.1:24180`. Khi chạy `/omni-setup`, chọn 1 trong 2 phương án:
+  1. **Máy cá nhân (Khuyên dùng):** Lưu cố định biến môi trường cấp User — từ lần sau mở icon bình thường là thấy `[OmniRoute]`.
+  2. **Máy công ty (khóa quyền User Env):** Tạo shortcut Desktop `Antigravity (BYOM)` trỏ tới `%APPDATA%\agy-byom\launch-antigravity.cmd`.

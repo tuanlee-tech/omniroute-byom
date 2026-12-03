@@ -22,11 +22,11 @@ omniroute -q combo list --base-url http://127.0.0.1:<PORT>
 
 ## Bước 2: Hỏi user muốn đồng bộ các Auto-Combo nào (`ask_question`)
 Dùng `ask_question` (`is_multi_select: true`) cho user tick chọn (hoặc gõ tên combo tùy chỉnh):
-- `(Recommended) auto/best-free — Tự chọn model miễn phí tốt nhất tổng thể`
-- `(Recommended) auto/coding:free — Chuyên lập trình miễn phí, tự fallback khi hết quota`
-- `auto/best-coding — Model mạnh nhất cho code (ưu tiên API Key / OAuth đã gắn)`
-- `auto/best-reasoning — Model suy luận sâu / lập kế hoạch`
-- `auto/best-fast — Phản hồi nhanh cho tác vụ nhẹ`
+- `(Recommended) auto/best-coding — Model code mạnh nhất trong các provider đã gắn`
+- `(Recommended) auto/best-reasoning — Model suy luận sâu / lập kế hoạch`
+- `(Recommended) auto/best-fast — Phản hồi nhanh cho tác vụ nhẹ`
+- `auto/best-free — Tự chọn model hạng free tổng thể`
+- `auto/coding:free — Chuyên lập trình hạng free`
 - `auto/offline — Chỉ dùng model Local (Ollama / LM Studio)`
 
 *(Nếu user muốn tạo combo riêng, hỗ trợ chạy `omniroute combo suggest` hoặc `omniroute combo create <name>` trước).*

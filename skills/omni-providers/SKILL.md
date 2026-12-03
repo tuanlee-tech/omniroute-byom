@@ -23,12 +23,12 @@ omniroute -q providers list --base-url http://127.0.0.1:<PORT>
 
 ## Bước 2: Chọn thao tác (`ask_question`)
 Hỏi user muốn làm gì:
-- `(Recommended) Thêm No-Auth Providers (0đ, không cần key)`
-- `Thêm API Key Providers (Google AI Studio, OpenRouter :free, NVIDIA NIM, Groq, Cerebras, SambaNova, Mistral, Cloudflare Workers AI)`
+- `(Recommended) Thêm API Key Providers — Free-tier ổn định cho chat dài (Google AI Studio, OpenRouter :free, NVIDIA NIM, Groq, Cerebras, SambaNova, Mistral, Cloudflare Workers AI)`
 - `Kết nối OAuth Providers (GitHub Copilot, Kiro AI, Amazon Q, Qoder, Cursor, Zed)`
 - `Kết nối Local Providers (Ollama, LM Studio, vLLM, llama.cpp)`
+- `Thêm No-Auth Providers (0đ dùng thử, chỉ hợp chat ngắn <10 tin nhắn)`
 - `Kiểm tra sức khỏe tất cả kết nối hiện có (test-all)`
-- `Xóa bớt một provider đã kết nối`
+- `Xóa bớt một provider đã kết nối (ví dụ gỡ No-Auth demo sau khi đã có API Key)`
 
 ## Bước 3: Thực thi theo lựa chọn
 

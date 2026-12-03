@@ -65,28 +65,29 @@ node ~/.gemini/config/plugins/omniroute-byom/skills/omni-setup/scripts/omni-help
 
 ## Bước 5: Chọn nguồn Provider (Hỏi đáp kiểu `/grill-me`)
 Dùng `ask_question` (`is_multi_select: true`) hỏi user muốn bật nhóm provider nào của OmniRoute:
-- `(Recommended) No-Auth Providers — 0đ, chạy ngay không cần đăng ký (uncloseai, duckduckgo-web, cloudflare-playground, aihorde)`
-- `API Key Providers — Gắn Free-tier API Key (Google AI Studio, OpenRouter :free, NVIDIA NIM, Groq, Cerebras, SambaNova, Mistral, Cloudflare Workers AI)`
+- `(Recommended) API Key Providers — Free-tier ổn định cho coding & tài liệu dài (gắn 2–3 nguồn để tự fallback: Google AI Studio, OpenRouter :free, NVIDIA NIM, Groq)`
 - `OAuth Providers — Đăng nhập bằng tài khoản sẵn có (GitHub Copilot, Kiro AI, Amazon Q, Qoder, Cursor, Zed)`
+- `No-Auth Providers — 0đ dùng thử ngay không cần đăng ký (chỉ hợp chat ngắn <10 tin nhắn, không ổn định cho chat dài)`
 - `Local Providers — Chạy model local trên máy (Ollama, LM Studio, vLLM, llama.cpp)`
 
 Thực thi theo lựa chọn của user:
 
 ### 5A. Nếu chọn `No-Auth Providers`
-Chạy luôn:
+*(Lưu ý cho user: No-Auth demo như `cloudflare-playground` giới hạn 10 tin nhắn/chat & 128k context, nên gỡ bỏ sau khi đã gắn API Key Providers).*
+Chạy:
 ```bash
 node <HELPER_PATH> enable-noauth --port <PORT>
 ```
 
 ### 5B. Nếu chọn `API Key Providers`
-1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn các provider:
-   - `gemini — Google AI Studio (https://aistudio.google.com/apikey)`
-   - `openrouter — OpenRouter :free (https://openrouter.ai/keys)`
-   - `nvidia — NVIDIA NIM (https://build.nvidia.com)`
-   - `groq — Groq (https://console.groq.com/keys)`
-   - `cerebras — Cerebras (https://cloud.cerebras.ai)`
-   - `sambanova — SambaNova (https://cloud.sambanova.ai)`
-   - `mistral — Mistral (https://console.mistral.ai)`
+1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn (khuyên chọn ít nhất 2 provider để tránh `429`):
+   - `(Recommended) gemini — Google AI Studio, context 1M tokens (https://aistudio.google.com/apikey)`
+   - `(Recommended) openrouter — OpenRouter :free models (https://openrouter.ai/keys)`
+   - `(Recommended) nvidia — NVIDIA NIM free tier (https://build.nvidia.com)`
+   - `groq — Groq tốc độ siêu nhanh (https://console.groq.com/keys)`
+   - `cerebras — Cerebras free tier (https://cloud.cerebras.ai)`
+   - `sambanova — SambaNova free tier (https://cloud.sambanova.ai)`
+   - `mistral — Mistral free tier (https://console.mistral.ai)`
    - `cloudflare-ai — Cloudflare Workers AI (https://dash.cloudflare.com)`
 2. Nhắc user dán API key theo từng provider đã chọn (hoặc chọn bỏ qua). **Không lưu secret vào shell history** — truyền qua stdin:
    - Linux / macOS:
@@ -134,10 +135,10 @@ Thực thi tương ứng:
   ```
 
 ## Bước 7: Tự tạo Local API Key, cấu hình `agy-byom`, Sync & Doctor
-1. Chọn danh sách Auto-Combo (mặc định: `auto/best-free,auto/coding:free,auto/best-coding,auto/best-reasoning,auto/best-fast`; nếu có bật Local Providers thì thêm `,auto/offline`).
+1. Chọn danh sách Auto-Combo (mặc định: `auto/best-coding,auto/best-reasoning,auto/best-fast`; chỉ thêm `auto/best-free,auto/coding:free` nếu user dùng No-Auth, hoặc `,auto/offline` nếu bật Local Providers).
 2. Chạy `configure-byom` (tự tạo Local API Key trong OmniRoute, ghi `~/.config/agy-byom/config.json` mode `0600`, verify HTTP `200`):
    ```bash
-   node <HELPER_PATH> configure-byom --port <PORT> --combos auto/best-free,auto/coding:free,auto/best-coding,auto/best-reasoning,auto/best-fast
+   node <HELPER_PATH> configure-byom --port <PORT> --combos auto/best-coding,auto/best-reasoning,auto/best-fast
    ```
 3. Khởi động lại service `agy-byom`:
    - **Linux:** `systemctl --user restart agy-byom.service`
@@ -148,4 +149,4 @@ Thực thi tương ứng:
    agy-byom sync-antigravity
    agy-byom doctor
    ```
-5. Báo cáo ngắn gọn kết quả cho user (cổng OmniRoute, các provider đã bật, danh sách model `[OmniRoute] ...` trong Antigravity, và lưu ý mở lại Antigravity nếu trên Windows vừa set User Env).
+5. Báo cáo ngắn gọn kết quả cho user (cổng OmniRoute, các provider đã bật, danh sách model `[OmniRoute] ...` trong Antigravity) và **nhắc user khởi động lại Antigravity** để bộ chọn model tải lại danh sách mới.
