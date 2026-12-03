@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="omniGrad" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="88" y1="88" x2="168" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded ring with ~12% margin -->
+  <rect x="30" y="30" width="196" height="196" rx="44" stroke="url(#omniGrad)" stroke-width="12"/>
+
+  <!-- Routing paths from external nodes to central gateway -->
+  <path d="M68 82 L106 112" stroke="url(#omniGrad)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M68 174 L106 144" stroke="url(#omniGrad)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M188 128 L152 128" stroke="url(#omniGrad)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Left provider nodes -->
+  <circle cx="64" cy="80" r="14" fill="#38BDF8"/>
+  <circle cx="64" cy="176" r="14" fill="#A855F7"/>
+
+  <!-- Central OmniRoute -> BYOM hub -->
+  <circle cx="128" cy="128" r="28" fill="url(#coreGrad)"/>
+  <circle cx="128" cy="128" r="10" fill="#FFFFFF"/>
+
+  <!-- Right Antigravity target node -->
+  <path d="M182 112 L204 128 L182 144 Z" fill="#22D3EE"/>
+</svg>

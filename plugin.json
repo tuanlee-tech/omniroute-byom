@@ -1,0 +1,15 @@
+{
+  "name": "omniroute-byom",
+  "displayName": "OmniRoute + BYOM Team Setup",
+  "version": "1.0.0",
+  "author": "tuanlee-tech",
+  "homepage": "https://github.com/tuanlee-tech/omniroute-byom",
+  "repository": "https://github.com/tuanlee-tech/omniroute-byom",
+  "description": "Cross-platform zero-config setup and interactive manager for OmniRoute + agy-byom in Antigravity (/omni-setup, /omni-providers, /omni-combos, /omni-status).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/omni-setup — Cài đặt tự động toàn bộ OmniRoute + agy-byom từ máy trắng",
+    "/omni-providers — Thêm/quản lý No-Auth, API Key, OAuth hoặc Local Providers",
+    "/omni-status — Kiểm tra sức khỏe cổng, model, biến môi trường & tự sửa lỗi"
+  ]
+}

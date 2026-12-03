@@ -1,0 +1,151 @@
+---
+name: omni-setup
+description: Interactive zero-config setup for OmniRoute + agy-byom + Antigravity on Linux, macOS, and Windows (/omni-setup). Detects OS, installs missing dependencies, resolves port conflicts, configures No-Auth / API Key / OAuth / Local Providers, and syncs Auto-Combos to Antigravity.
+---
+
+# `/omni-setup` — Cài đặt tự động OmniRoute + agy-byom
+
+Luồng tương tác kiểu `/grill-me` giúp cài đặt từ máy trắng tinh trên **Linux / macOS / Windows**. Luôn dùng **`ask_question`** cho các bước lựa chọn, ưu tiên đường mặc định 0đ nhanh nhất nhưng cho phép mở rộng hoặc nhập câu trả lời tùy chỉnh (`Other`).
+
+> **Đường dẫn script helper:**
+> - Linux / macOS: `~/.gemini/config/plugins/omniroute-byom/skills/omni-setup/scripts/omni-helper.mjs`
+> - Windows: `%USERPROFILE%\.gemini\config\plugins\omniroute-byom\skills\omni-setup\scripts\omni-helper.mjs`
+
+---
+
+## Bước 1: Kiểm tra OS & Node.js (>= 18)
+1. Kiểm tra `node -v`.
+2. Nếu chưa có Node.js (>= 18), cài theo OS (hỏi xác nhận qua `ask_question` nếu cần cài tự động):
+   - **Windows (`win32`):** `winget install -e --id OpenJS.NodeJS.LTS`
+   - **macOS (`darwin`):** `brew install node` (hoặc hướng dẫn cài từ `https://nodejs.org/` nếu chưa có Homebrew)
+   - **Linux (`linux`):** `curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash` + `nvm install --lts`, hoặc `sudo apt-get install -y nodejs npm` / `sudo dnf install -y nodejs npm`.
+
+## Bước 2: Quét môi trường & cổng bằng `omni-helper.mjs`
+Chạy:
+```bash
+node ~/.gemini/config/plugins/omniroute-byom/skills/omni-setup/scripts/omni-helper.mjs detect
+```
+*(Trên Windows dùng `%USERPROFILE%\.gemini\config\plugins\omniroute-byom\skills\omni-setup\scripts\omni-helper.mjs`).*
+
+Đọc kết quả JSON (`os`, `binaries`, `ports`, `agyByomConfig`, `windowsEnv`) để biết máy đang thiếu gì.
+
+## Bước 3: Cài đặt `omniroute` và `agy-byom` nếu thiếu
+- Nếu `binaries.omniroute` là `null`:
+  ```bash
+  npm install -g omniroute
+  ```
+- Nếu `binaries.agyByom` là `null`:
+  - **Linux / macOS:**
+    ```bash
+    curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | bash
+    ```
+  - **Windows (PowerShell):**
+    ```powershell
+    irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
+    ```
+- Đảm bảo service nền & plugin `agy-byom` đã được cài:
+  ```bash
+  agy-byom install
+  agy-byom install-plugin
+  ```
+
+## Bước 4: Xử lý xung đột cổng (`20128`) & khởi động OmniRoute
+- Nếu `ports["20128"].listening === true` và `ports["20128"].isOmniRoute === false` (ví dụ bị `9router` hoặc app khác chiếm):
+  Dùng `ask_question` hỏi user:
+  - `(Recommended) Dừng ứng dụng đang chiếm cổng 20128 và chạy OmniRoute ở cổng mặc định 20128`
+  - `Giữ nguyên ứng dụng cũ và chạy OmniRoute ở cổng 20129`
+- Chọn `PORT` (`20128` hoặc `20129`). Nếu OmniRoute chưa chạy trên `PORT`, khởi động:
+  ```bash
+  omniroute serve --port <PORT> --no-open --daemon
+  ```
+- Bật tự khởi động cùng hệ thống (nếu OS hỗ trợ, ví dụ Linux systemd):
+  ```bash
+  omniroute -q autostart enable
+  ```
+
+## Bước 5: Chọn nguồn Provider (Hỏi đáp kiểu `/grill-me`)
+Dùng `ask_question` (`is_multi_select: true`) hỏi user muốn bật nhóm provider nào của OmniRoute:
+- `(Recommended) No-Auth Providers — 0đ, chạy ngay không cần đăng ký (uncloseai, duckduckgo-web, cloudflare-playground, aihorde)`
+- `API Key Providers — Gắn Free-tier API Key (Google AI Studio, OpenRouter :free, NVIDIA NIM, Groq, Cerebras, SambaNova, Mistral, Cloudflare Workers AI)`
+- `OAuth Providers — Đăng nhập bằng tài khoản sẵn có (GitHub Copilot, Kiro AI, Amazon Q, Qoder, Cursor, Zed)`
+- `Local Providers — Chạy model local trên máy (Ollama, LM Studio, vLLM, llama.cpp)`
+
+Thực thi theo lựa chọn của user:
+
+### 5A. Nếu chọn `No-Auth Providers`
+Chạy luôn:
+```bash
+node <HELPER_PATH> enable-noauth --port <PORT>
+```
+
+### 5B. Nếu chọn `API Key Providers`
+1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn các provider:
+   - `gemini — Google AI Studio (https://aistudio.google.com/apikey)`
+   - `openrouter — OpenRouter :free (https://openrouter.ai/keys)`
+   - `nvidia — NVIDIA NIM (https://build.nvidia.com)`
+   - `groq — Groq (https://console.groq.com/keys)`
+   - `cerebras — Cerebras (https://cloud.cerebras.ai)`
+   - `sambanova — SambaNova (https://cloud.sambanova.ai)`
+   - `mistral — Mistral (https://console.mistral.ai)`
+   - `cloudflare-ai — Cloudflare Workers AI (https://dash.cloudflare.com)`
+2. Nhắc user dán API key theo từng provider đã chọn (hoặc chọn bỏ qua). **Không lưu secret vào shell history** — truyền qua stdin:
+   - Linux / macOS:
+     ```bash
+     printf '%s' "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes
+     ```
+   - Windows (PowerShell):
+     ```powershell
+     "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes
+     ```
+
+### 5C. Nếu chọn `OAuth Providers`
+1. Dùng `ask_question` (`is_multi_select: true`) cho user chọn:
+   - `github — GitHub Copilot (device flow)`
+   - `kiro — Kiro AI (free tier)`
+   - `amazon-q — Amazon Q (free tier)`
+   - `qoder — Qoder (free tier)`
+   - `cursor — Cursor IDE (import session trên máy)`
+   - `zed — Zed IDE (import session trên máy)`
+2. Chạy cho từng provider được chọn và hướng dẫn user xác nhận trên trình duyệt / mã thiết bị:
+   ```bash
+   omniroute providers auth <provider_id> --base-url http://127.0.0.1:<PORT>
+   ```
+
+### 5D. Nếu chọn `Local Providers`
+1. Dùng `ask_question` chọn runtime local (`ollama-local`, `lm-studio`, `vllm`, `llama-cpp`) hoặc chạy `agy-byom detect-local`.
+2. Thêm vào OmniRoute:
+   ```bash
+   omniroute -q providers add <local_id> --base-url http://127.0.0.1:<PORT> --no-credential --yes
+   ```
+
+## Bước 6: Xử lý riêng trên Windows (`os === "win32"`)
+**Chỉ chạy bước này khi `detect` báo `os === "win32"`**. Dùng `ask_question` hỏi user:
+- `(Recommended) Máy cá nhân: Lưu cố định biến môi trường cấp User (CLOUD_CODE_URL=http://127.0.0.1:24180) để mở icon Antigravity bình thường là nhận`
+- `Máy công ty: Không sửa biến môi trường hệ thống, tạo shortcut Desktop qua launch-antigravity.cmd`
+
+Thực thi tương ứng:
+- Máy cá nhân:
+  ```bash
+  node <HELPER_PATH> windows-env --mode user-env
+  ```
+- Máy công ty: chạy `agy-byom sync-antigravity` trước rồi tạo shortcut:
+  ```bash
+  node <HELPER_PATH> windows-env --mode shortcut
+  ```
+
+## Bước 7: Tự tạo Local API Key, cấu hình `agy-byom`, Sync & Doctor
+1. Chọn danh sách Auto-Combo (mặc định: `auto/best-free,auto/coding:free,auto/best-coding,auto/best-reasoning,auto/best-fast`; nếu có bật Local Providers thì thêm `,auto/offline`).
+2. Chạy `configure-byom` (tự tạo Local API Key trong OmniRoute, ghi `~/.config/agy-byom/config.json` mode `0600`, verify HTTP `200`):
+   ```bash
+   node <HELPER_PATH> configure-byom --port <PORT> --combos auto/best-free,auto/coding:free,auto/best-coding,auto/best-reasoning,auto/best-fast
+   ```
+3. Khởi động lại service `agy-byom`:
+   - **Linux:** `systemctl --user restart agy-byom.service`
+   - **macOS:** `launchctl kickstart -k "gui/$(id -u)/io.agy.byom" || agy-byom install`
+   - **Windows:** `agy-byom.exe install`
+4. Đồng bộ và kiểm tra sức khỏe toàn hệ thống:
+   ```bash
+   agy-byom sync-antigravity
+   agy-byom doctor
+   ```
+5. Báo cáo ngắn gọn kết quả cho user (cổng OmniRoute, các provider đã bật, danh sách model `[OmniRoute] ...` trong Antigravity, và lưu ý mở lại Antigravity nếu trên Windows vừa set User Env).
