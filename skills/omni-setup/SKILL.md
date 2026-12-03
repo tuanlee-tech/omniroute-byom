@@ -89,14 +89,14 @@ node <HELPER_PATH> enable-noauth --port <PORT>
    - `sambanova — SambaNova free tier (https://cloud.sambanova.ai)`
    - `mistral — Mistral free tier (https://console.mistral.ai)`
    - `cloudflare-ai — Cloudflare Workers AI (https://dash.cloudflare.com)`
-2. Nhắc user dán API key theo từng provider đã chọn (hoặc chọn bỏ qua). **Không lưu secret vào shell history** — truyền qua stdin:
+2. Nhắc user dán API key theo từng provider đã chọn (hoặc chọn bỏ qua). **Không lưu secret vào shell history** — truyền qua stdin và **mặc định bật `importFreeModelsOnly: true`** (trừ khi user yêu cầu dùng model trả phí) để chỉ nhập các model miễn phí:
    - Linux / macOS:
      ```bash
-     printf '%s' "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes
+     printf '%s' "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes
      ```
    - Windows (PowerShell):
      ```powershell
-     "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes
+     "<API_KEY>" | omniroute -q providers add <provider_id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes
      ```
 
 ### 5C. Nếu chọn `OAuth Providers`

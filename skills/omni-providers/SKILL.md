@@ -55,9 +55,9 @@ node <HELPER_PATH> enable-noauth --port <PORT> --providers <comma_separated_ids>
    - `mistral` — Mistral (`https://console.mistral.ai`)
    - `cloudflare-ai` — Cloudflare Workers AI (`https://dash.cloudflare.com`)
 2. Nhắc user dán key (hoặc nhập provider khác từ danh sách `omniroute providers available --search <tên>`).
-3. Nạp key an toàn qua stdin:
-   - Linux / macOS: `printf '%s' "<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes`
-   - Windows PowerShell: `"<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --credential-stdin --yes`
+3. Nạp key an toàn qua stdin và **mặc định bật `importFreeModelsOnly: true`** (trừ khi user yêu cầu dùng cả model trả phí) để chỉ nhập các model miễn phí:
+   - Linux / macOS: `printf '%s' "<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes`
+   - Windows PowerShell: `"<KEY>" | omniroute -q providers add <id> --base-url http://127.0.0.1:<PORT> --provider-specific-data '{"importFreeModelsOnly":true}' --credential-stdin --yes`
 
 ### C. Kết nối `OAuth Providers`
 Cho chọn từ: `github`, `kiro`, `amazon-q`, `qoder`, `cursor`, `zed`.
